@@ -1,0 +1,513 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1700" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <style>
+    .box-you { fill: #fef3cd; stroke: #d4a84b; stroke-width: 1.5; rx: 8; }
+    .box-ext { fill: #f8d7da; stroke: #c27a7e; stroke-width: 1.5; rx: 8; }
+    .box-ext-accent { fill: #d4edda; stroke: #6dab76; stroke-width: 1.5; rx: 8; }
+    .box-data { fill: #e8daef; stroke: #9b7fbf; stroke-width: 1.5; rx: 6; }
+    .box-detail { fill: #f5e6c8; stroke: #c9a85c; stroke-width: 1; rx: 4; }
+    .box-hook { fill: #dbeafe; stroke: #6b9bd2; stroke-width: 1.5; rx: 6; }
+    .box-pipe { fill: #fce7f3; stroke: #d4799b; stroke-width: 1.5; rx: 6; }
+    .box-user { fill: none; stroke: #5b7dbd; stroke-width: 2; }
+    .label-title { font-size: 13px; font-weight: 700; fill: #222; }
+    .label-sub { font-size: 10.5px; fill: #555; }
+    .label-detail { font-size: 9.5px; fill: #665522; font-style: italic; }
+    .label-data { font-size: 10px; fill: #4a3080; font-weight: 600; }
+    .label-arrow { font-size: 9px; fill: #444; font-style: italic; }
+    .label-pipe { font-size: 9px; fill: #8b2252; font-weight: 600; }
+    .arrow { fill: none; stroke: #555; stroke-width: 1.5; marker-end: url(#ah); }
+    .arrow-ws { fill: none; stroke: #2266aa; stroke-width: 1.5; stroke-dasharray: 6,3; marker-end: url(#ah-blue); }
+    .arrow-sse { fill: none; stroke: #cc5500; stroke-width: 1.5; stroke-dasharray: 3,3; marker-end: url(#ah-orange); }
+    .arrow-pipe { fill: none; stroke: #aa2266; stroke-width: 1.3; marker-end: url(#ah-pink); }
+    .section { fill: none; stroke: #bbb; stroke-width: 1; stroke-dasharray: 4,4; rx: 12; }
+    .section-label { font-size: 11px; fill: #888; font-weight: 600; letter-spacing: 1px; }
+    .pipe-section { fill: #fdf2f8; stroke: #d4799b; stroke-width: 1; stroke-dasharray: 6,3; rx: 10; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#555"/>
+    </marker>
+    <marker id="ah-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2266aa"/>
+    </marker>
+    <marker id="ah-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#cc5500"/>
+    </marker>
+    <marker id="ah-pink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#aa2266"/>
+    </marker>
+  </defs>
+
+  <!-- ============ TITLE ============ -->
+  <text x="700" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#222">ValleyData — Full System Architecture</text>
+
+  <!-- ============ USER ============ -->
+  <circle cx="700" cy="65" r="18" class="box-user"/>
+  <text x="700" y="70" text-anchor="middle" class="label-title" fill="#5b7dbd">User</text>
+  <path d="M700,83 L700,105" class="arrow"/>
+
+  <!-- ============ BROWSER / FRONTEND ============ -->
+  <rect x="30" y="105" width="1340" height="330" class="section"/>
+  <text x="55" y="123" class="section-label">FRONTEND — Next.js 14 App Router (Browser, localhost:3000)</text>
+
+  <!-- Firebase Auth SDK -->
+  <rect x="55" y="135" width="175" height="60" class="box-ext-accent"/>
+  <text x="142" y="157" text-anchor="middle" class="label-title">Firebase Auth SDK</text>
+  <text x="142" y="172" text-anchor="middle" class="label-sub">Google Sign-In provider</text>
+  <text x="142" y="184" text-anchor="middle" class="label-sub">JWT token management</text>
+
+  <!-- useAuth hook -->
+  <rect x="55" y="205" width="175" height="40" class="box-hook"/>
+  <text x="142" y="225" text-anchor="middle" class="label-sub" style="font-weight:600">useAuth() hook</text>
+  <text x="142" y="237" text-anchor="middle" class="label-sub">user state, login/logout</text>
+  <path d="M142,195 L142,205" class="arrow"/>
+
+  <!-- Dashboard Page -->
+  <rect x="265" y="135" width="175" height="60" class="box-you"/>
+  <text x="352" y="155" text-anchor="middle" class="label-title">Dashboard Page</text>
+  <text x="352" y="168" text-anchor="middle" class="label-sub">/dashboard</text>
+  <text x="352" y="181" text-anchor="middle" class="label-sub">project list, create, delete</text>
+
+  <!-- Workspace Page -->
+  <rect x="475" y="135" width="220" height="60" class="box-you"/>
+  <text x="585" y="155" text-anchor="middle" class="label-title">Workspace Page</text>
+  <text x="585" y="168" text-anchor="middle" class="label-sub">/project/{id}</text>
+  <text x="585" y="181" text-anchor="middle" class="label-sub">3-panel: Notebook | Graphs | Chat</text>
+
+  <!-- 3 panels -->
+  <rect x="475" y="205" width="68" height="40" class="box-you"/>
+  <text x="509" y="222" text-anchor="middle" class="label-sub" style="font-weight:600">Notebook</text>
+  <text x="509" y="235" text-anchor="middle" class="label-sub">cells, run</text>
+
+  <rect x="550" y="205" width="68" height="40" class="box-you"/>
+  <text x="584" y="222" text-anchor="middle" class="label-sub" style="font-weight:600">Graphs</text>
+  <text x="584" y="235" text-anchor="middle" class="label-sub">Plotly</text>
+
+  <rect x="625" y="205" width="68" height="40" class="box-you"/>
+  <text x="659" y="222" text-anchor="middle" class="label-sub" style="font-weight:600">Chat</text>
+  <text x="659" y="235" text-anchor="middle" class="label-sub">AI assist</text>
+
+  <path d="M509,195 L509,205" class="arrow"/>
+  <path d="M584,195 L584,205" class="arrow"/>
+  <path d="M659,195 L659,205" class="arrow"/>
+
+  <!-- Plotly.js CDN -->
+  <rect x="730" y="135" width="160" height="60" class="box-ext-accent"/>
+  <text x="810" y="157" text-anchor="middle" class="label-title">Plotly.js (CDN)</text>
+  <text x="810" y="170" text-anchor="middle" class="label-sub">plotly-2.35.2.min.js</text>
+  <text x="810" y="183" text-anchor="middle" class="label-sub">Plotly.react() on div ref</text>
+
+  <!-- CodeMirror -->
+  <rect x="730" y="205" width="160" height="40" class="box-ext-accent"/>
+  <text x="810" y="222" text-anchor="middle" class="label-sub" style="font-weight:600">CodeMirror 6</text>
+  <text x="810" y="235" text-anchor="middle" class="label-sub">Python syntax, Shift+Enter</text>
+
+  <!-- Zustand Store -->
+  <rect x="930" y="135" width="200" height="110" class="box-you"/>
+  <text x="1030" y="157" text-anchor="middle" class="label-title">Zustand Store (Immer)</text>
+  <text x="1030" y="172" text-anchor="middle" class="label-sub">cells[], graphs[], chatHistory[]</text>
+  <text x="1030" y="185" text-anchor="middle" class="label-sub">kernelStatus, executingCellId</text>
+  <text x="1030" y="198" text-anchor="middle" class="label-sub">dataCsvB64, columnNames</text>
+  <text x="1030" y="211" text-anchor="middle" class="label-sub">appendCellOutput(), upsertGraph()</text>
+  <text x="1030" y="224" text-anchor="middle" class="label-sub">clearCellOutputs(), addCell()</text>
+  <text x="1030" y="237" text-anchor="middle" class="label-sub">setKernelStatus()</text>
+
+  <!-- Hooks row -->
+  <rect x="930" y="260" width="95" height="38" class="box-hook"/>
+  <text x="977" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">useKernelStream</text>
+  <text x="977" y="290" text-anchor="middle" class="label-sub">WS → store</text>
+
+  <rect x="1035" y="260" width="95" height="38" class="box-hook"/>
+  <text x="1082" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">useAutoSave</text>
+  <text x="1082" y="290" text-anchor="middle" class="label-sub">fingerprint</text>
+
+  <rect x="1140" y="260" width="95" height="38" class="box-hook"/>
+  <text x="1187" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">useProjectSync</text>
+  <text x="1187" y="290" text-anchor="middle" class="label-sub">3s poll</text>
+
+  <path d="M1030,245 L977,260" class="arrow"/>
+  <path d="M1030,245 L1082,260" class="arrow"/>
+  <path d="M1030,245 L1187,260" class="arrow"/>
+
+  <!-- Frontend arrows to workspace/graphs -->
+  <path d="M230,165 L263,165" class="arrow"/>
+  <text x="247" y="160" text-anchor="middle" class="label-arrow">JWT</text>
+
+  <path d="M440,165 L473,165" class="arrow"/>
+
+  <path d="M695,165 L728,165" class="arrow"/>
+  <text x="712" y="160" text-anchor="middle" class="label-arrow">spec</text>
+
+  <path d="M890,165 L928,165" class="arrow"/>
+
+  <!-- lib/api.ts callout -->
+  <rect x="265" y="260" width="175" height="50" class="box-hook"/>
+  <text x="352" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">lib/api.ts</text>
+  <text x="352" y="290" text-anchor="middle" class="label-sub">fetchApi(path, token)</text>
+  <text x="352" y="302" text-anchor="middle" class="label-sub">kernelWsUrl(id, uid)</text>
+
+  <!-- CellRenderer / CellOutput -->
+  <rect x="475" y="260" width="90" height="38" class="box-you"/>
+  <text x="520" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">CellRenderer</text>
+  <text x="520" y="290" text-anchor="middle" class="label-sub">code editor</text>
+
+  <rect x="575" y="260" width="90" height="38" class="box-you"/>
+  <text x="620" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">CellOutput</text>
+  <text x="620" y="290" text-anchor="middle" class="label-sub">ANSI, HTML</text>
+
+  <!-- ChatPanel -->
+  <rect x="675" y="260" width="90" height="38" class="box-you"/>
+  <text x="720" y="278" text-anchor="middle" class="label-sub" style="font-weight:600">ChatPanel</text>
+  <text x="720" y="290" text-anchor="middle" class="label-sub">SSE stream</text>
+
+  <!-- structuredClone note -->
+  <rect x="730" y="310" width="160" height="25" class="box-detail"/>
+  <text x="810" y="327" text-anchor="middle" class="label-detail">structuredClone() for Immer freeze</text>
+
+  <!-- ============ ARROWS: Frontend → Backend ============ -->
+  <path d="M352,310 L352,470" class="arrow"/>
+  <text x="363" y="400" class="label-arrow">HTTP REST</text>
+  <text x="363" y="412" class="label-arrow">Bearer {JWT}</text>
+
+  <path d="M520,298 L520,470" class="arrow-ws"/>
+  <text x="530" y="390" class="label-arrow">WebSocket</text>
+  <text x="530" y="402" class="label-arrow">{type: "execute",</text>
+  <text x="530" y="414" class="label-arrow"> code, cell_id}</text>
+
+  <path d="M720,298 L750,470" class="arrow-sse"/>
+  <text x="755" y="390" class="label-arrow">SSE stream</text>
+  <text x="755" y="402" class="label-arrow">data: {chunk}</text>
+
+  <path d="M1082,298 L900,470" class="arrow"/>
+  <text x="995" y="388" class="label-arrow">PUT /api/projects/{id}</text>
+  <text x="995" y="400" class="label-arrow">(auto-save cells)</text>
+
+  <path d="M1187,298 L960,470" class="arrow"/>
+  <text x="1110" y="388" class="label-arrow">GET /api/projects/{id}</text>
+  <text x="1110" y="400" class="label-arrow">(3s polling)</text>
+
+  <!-- ============ BACKEND ============ -->
+  <rect x="30" y="470" width="1340" height="560" class="section"/>
+  <text x="55" y="490" class="section-label">BACKEND — FastAPI (Python 3.11, localhost:8000)</text>
+
+  <!-- main.py -->
+  <rect x="530" y="500" width="280" height="55" class="box-you"/>
+  <text x="670" y="520" text-anchor="middle" class="label-title">main.py — FastAPI App</text>
+  <text x="670" y="535" text-anchor="middle" class="label-sub">CORS middleware, lifespan (kernel reaper every 5 min)</text>
+  <text x="670" y="548" text-anchor="middle" class="label-sub">includes all routers at /api prefix</text>
+
+  <!-- Auth middleware -->
+  <rect x="860" y="500" width="210" height="55" class="box-you"/>
+  <text x="965" y="520" text-anchor="middle" class="label-title">auth_middleware.py</text>
+  <text x="965" y="535" text-anchor="middle" class="label-sub">verify_token(request) → uid</text>
+  <text x="965" y="548" text-anchor="middle" class="label-sub">Firebase JWT or "Bearer local" fallback</text>
+
+  <path d="M810,527 L858,527" class="arrow"/>
+  <text x="835" y="522" class="label-arrow">every req</text>
+
+  <!-- ──── ROUTERS ──── -->
+  <text x="55" y="582" class="section-label" style="fill:#a87632">ROUTERS</text>
+
+  <!-- projects.py -->
+  <rect x="55" y="595" width="195" height="65" class="box-you"/>
+  <text x="152" y="614" text-anchor="middle" class="label-title">projects.py</text>
+  <text x="152" y="628" text-anchor="middle" class="label-sub">GET /api/projects — list all</text>
+  <text x="152" y="641" text-anchor="middle" class="label-sub">GET/PUT/DELETE /api/projects/{id}</text>
+  <text x="152" y="654" text-anchor="middle" class="label-sub">POST /api/projects — create</text>
+
+  <!-- upload.py -->
+  <rect x="275" y="595" width="195" height="65" class="box-you"/>
+  <text x="372" y="614" text-anchor="middle" class="label-title">upload.py</text>
+  <text x="372" y="628" text-anchor="middle" class="label-sub">POST /api/upload</text>
+  <text x="372" y="641" text-anchor="middle" class="label-sub">WaveCatcher DAT parser</text>
+  <text x="372" y="654" text-anchor="middle" class="label-sub">CSV passthrough, base64 encode</text>
+
+  <!-- kernel.py -->
+  <rect x="495" y="595" width="195" height="65" class="box-you"/>
+  <text x="592" y="614" text-anchor="middle" class="label-title">kernel.py</text>
+  <text x="592" y="628" text-anchor="middle" class="label-sub">WS /api/kernel/{id}/ws</text>
+  <text x="592" y="641" text-anchor="middle" class="label-sub">execute | restart | ping</text>
+  <text x="592" y="654" text-anchor="middle" class="label-sub">forward_iopub → client msgs</text>
+
+  <!-- arxiv_search.py -->
+  <rect x="715" y="595" width="195" height="65" class="box-you"/>
+  <text x="812" y="614" text-anchor="middle" class="label-title">arxiv_search.py</text>
+  <text x="812" y="628" text-anchor="middle" class="label-sub">POST /api/arxiv/search (SSE)</text>
+  <text x="812" y="641" text-anchor="middle" class="label-sub">orchestrates full pipeline</text>
+  <text x="812" y="654" text-anchor="middle" class="label-sub">streams progress events</text>
+
+  <!-- chat.py -->
+  <rect x="935" y="595" width="195" height="65" class="box-you"/>
+  <text x="1032" y="614" text-anchor="middle" class="label-title">chat.py</text>
+  <text x="1032" y="628" text-anchor="middle" class="label-sub">POST /api/chat/stream (SSE)</text>
+  <text x="1032" y="641" text-anchor="middle" class="label-sub">sends cells + data context</text>
+  <text x="1032" y="654" text-anchor="middle" class="label-sub">to Gemini/Claude for answers</text>
+
+  <!-- Arrows: main.py → routers -->
+  <path d="M600,555 L152,593" class="arrow"/>
+  <path d="M620,555 L372,593" class="arrow"/>
+  <path d="M670,555 L592,593" class="arrow"/>
+  <path d="M720,555 L812,593" class="arrow"/>
+  <path d="M740,555 L1032,593" class="arrow"/>
+
+  <!-- ──── SERVICES ──── -->
+  <text x="55" y="695" class="section-label" style="fill:#a87632">SERVICES</text>
+
+  <!-- kernel_manager.py -->
+  <rect x="55" y="710" width="240" height="95" class="box-you"/>
+  <text x="175" y="730" text-anchor="middle" class="label-title">kernel_manager.py</text>
+  <text x="175" y="745" text-anchor="middle" class="label-sub">get_or_create_kernel(project_id)</text>
+  <text x="175" y="758" text-anchor="middle" class="label-sub">per-kernel ThreadPoolExecutor(1)</text>
+  <text x="175" y="771" text-anchor="middle" class="label-sub">execute_code() → ZMQ shell channel</text>
+  <text x="175" y="784" text-anchor="middle" class="label-sub">read_iopub() → stream/result/error</text>
+  <text x="175" y="797" text-anchor="middle" class="label-sub">restart_kernel(), reap_idle(5 min)</text>
+
+  <!-- gemini_service.py -->
+  <rect x="325" y="710" width="270" height="95" class="box-you"/>
+  <text x="460" y="730" text-anchor="middle" class="label-title">gemini_service.py</text>
+  <text x="460" y="745" text-anchor="middle" class="label-sub">analyze_figures(images) — Gemini vision</text>
+  <text x="460" y="758" text-anchor="middle" class="label-sub">generate_notebook(analysis, data_info)</text>
+  <text x="460" y="771" text-anchor="middle" class="label-sub">stream_chat(messages, context) → SSE</text>
+  <text x="460" y="784" text-anchor="middle" class="label-sub">_fallback_cells() — WaveCatcher defaults</text>
+  <text x="460" y="797" text-anchor="middle" class="label-sub">Gemini primary → Claude fallback chain</text>
+
+  <!-- arxiv_service.py -->
+  <rect x="625" y="710" width="240" height="80" class="box-you"/>
+  <text x="745" y="730" text-anchor="middle" class="label-title">arxiv_service.py</text>
+  <text x="745" y="745" text-anchor="middle" class="label-sub">search_papers(query, max_results)</text>
+  <text x="745" y="758" text-anchor="middle" class="label-sub">download_pdf(arxiv_id) → bytes</text>
+  <text x="745" y="771" text-anchor="middle" class="label-sub">uses arxiv Python package</text>
+  <text x="745" y="784" text-anchor="middle" class="label-sub">caches PDFs in /tmp</text>
+
+  <!-- pdf_extractor.py -->
+  <rect x="895" y="710" width="230" height="80" class="box-you"/>
+  <text x="1010" y="730" text-anchor="middle" class="label-title">pdf_extractor.py</text>
+  <text x="1010" y="745" text-anchor="middle" class="label-sub">extract_figures(pdf_bytes) → images[]</text>
+  <text x="1010" y="758" text-anchor="middle" class="label-sub">PyMuPDF (fitz) page rendering</text>
+  <text x="1010" y="771" text-anchor="middle" class="label-sub">identifies figure regions</text>
+  <text x="1010" y="784" text-anchor="middle" class="label-sub">returns base64 PNG images</text>
+
+  <!-- local_store.py -->
+  <rect x="1155" y="710" width="195" height="80" class="box-you"/>
+  <text x="1252" y="730" text-anchor="middle" class="label-title">local_store.py</text>
+  <text x="1252" y="745" text-anchor="middle" class="label-sub">save_project(uid, id, data)</text>
+  <text x="1252" y="758" text-anchor="middle" class="label-sub">load_project(uid, id) → JSON</text>
+  <text x="1252" y="771" text-anchor="middle" class="label-sub">list/delete projects</text>
+  <text x="1252" y="784" text-anchor="middle" class="label-sub">data/valleydata/{uid}/{id}.json</text>
+
+  <!-- Arrows: routers → services -->
+  <path d="M592,660 L175,708" class="arrow"/>
+  <text x="360" y="678" class="label-arrow">execute code, restart</text>
+
+  <path d="M812,660 L460,708" class="arrow"/>
+  <text x="625" y="678" class="label-arrow">analyze figures, generate cells</text>
+
+  <path d="M1032,660 L480,708" class="arrow"/>
+  <text x="795" y="692" class="label-arrow">stream_chat()</text>
+
+  <path d="M812,660 L745,708" class="arrow"/>
+  <text x="790" y="700" class="label-arrow">search papers</text>
+
+  <path d="M812,660 L1010,708" class="arrow"/>
+  <text x="935" y="678" class="label-arrow">extract figures</text>
+
+  <path d="M152,660 L1220,708" class="arrow"/>
+  <text x="700" y="700" class="label-arrow">save/load project JSON</text>
+
+  <path d="M372,660 L1230,708" class="arrow"/>
+
+  <!-- ──── arXiv PIPELINE (detailed) ──── -->
+  <rect x="55" y="830" width="1295" height="95" class="pipe-section"/>
+  <text x="75" y="848" class="label-pipe" style="font-size:11px">arXiv PAPER → GRAPH PIPELINE (orchestrated by arxiv_search.py, streamed as SSE events)</text>
+
+  <rect x="75" y="860" width="130" height="45" class="box-pipe"/>
+  <text x="140" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">1. Search arXiv</text>
+  <text x="140" y="893" text-anchor="middle" class="label-sub">query → paper list</text>
+
+  <rect x="230" y="860" width="135" height="45" class="box-pipe"/>
+  <text x="297" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">2. Download PDF</text>
+  <text x="297" y="893" text-anchor="middle" class="label-sub">arxiv_id → bytes</text>
+
+  <rect x="390" y="860" width="155" height="45" class="box-pipe"/>
+  <text x="467" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">3. Extract Figures</text>
+  <text x="467" y="893" text-anchor="middle" class="label-sub">PyMuPDF → PNG[]</text>
+
+  <rect x="570" y="860" width="160" height="45" class="box-pipe"/>
+  <text x="650" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">4. Gemini Vision</text>
+  <text x="650" y="893" text-anchor="middle" class="label-sub">images → analysis text</text>
+
+  <rect x="755" y="860" width="155" height="45" class="box-pipe"/>
+  <text x="832" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">5. Generate Code</text>
+  <text x="832" y="893" text-anchor="middle" class="label-sub">analysis → notebook cells</text>
+
+  <rect x="935" y="860" width="155" height="45" class="box-pipe"/>
+  <text x="1012" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">6. Execute in Kernel</text>
+  <text x="1012" y="893" text-anchor="middle" class="label-sub">cells → Plotly specs</text>
+
+  <rect x="1115" y="860" width="130" height="45" class="box-pipe"/>
+  <text x="1180" y="878" text-anchor="middle" class="label-sub" style="font-weight:600">7. Collect Graphs</text>
+  <text x="1180" y="893" text-anchor="middle" class="label-sub">specs → frontend</text>
+
+  <path d="M205,882 L228,882" class="arrow-pipe"/>
+  <path d="M365,882 L388,882" class="arrow-pipe"/>
+  <path d="M545,882 L568,882" class="arrow-pipe"/>
+  <path d="M730,882 L753,882" class="arrow-pipe"/>
+  <path d="M910,882 L933,882" class="arrow-pipe"/>
+  <path d="M1090,882 L1113,882" class="arrow-pipe"/>
+
+  <!-- ──── WebSocket Message Protocol ──── -->
+  <rect x="55" y="945" width="540" height="65" class="box-data"/>
+  <text x="325" y="963" text-anchor="middle" class="label-data">WebSocket Message Protocol (kernel.py ↔ useKernelStream)</text>
+  <text x="325" y="978" text-anchor="middle" class="label-sub">Client → Server: {type: "execute", code, cell_id} | {type: "restart"} | {type: "ping"}</text>
+  <text x="325" y="991" text-anchor="middle" class="label-sub">Server → Client: {msg_type: "status"|"stream"|"execute_result"|"display_data"|"error"|"kernel_dead"|"kernel_restarted"}</text>
+  <text x="325" y="1004" text-anchor="middle" class="label-sub">Plotly graphs sent as application/vnd.plotly.v1+json in display_data or execute_result</text>
+
+  <!-- ──── Data Objects ──── -->
+  <rect x="625" y="945" width="350" height="65" class="box-data"/>
+  <text x="800" y="963" text-anchor="middle" class="label-data">Project JSON Schema (local_store)</text>
+  <text x="800" y="978" text-anchor="middle" class="label-sub">{cells: [{id, source, outputs}], graphs: [{id, title, spec}],</text>
+  <text x="800" y="991" text-anchor="middle" class="label-sub"> chatHistory: [{role, content}], dataCsvB64: string,</text>
+  <text x="800" y="1004" text-anchor="middle" class="label-sub"> columnNames: string[], createdAt, updatedAt}</text>
+
+  <!-- File system -->
+  <rect x="1005" y="945" width="195" height="65" class="box-data"/>
+  <text x="1102" y="963" text-anchor="middle" class="label-data">File System Storage</text>
+  <text x="1102" y="978" text-anchor="middle" class="label-sub">data/valleydata/</text>
+  <text x="1102" y="991" text-anchor="middle" class="label-sub">  {uid}/</text>
+  <text x="1102" y="1004" text-anchor="middle" class="label-sub">    {projectId}.json</text>
+
+  <path d="M1252,790 L1102,943" class="arrow"/>
+
+  <!-- ============ EXTERNAL SERVICES ============ -->
+  <rect x="30" y="1050" width="1340" height="180" class="section"/>
+  <text x="55" y="1068" class="section-label">EXTERNAL SERVICES &amp; DEPENDENCIES</text>
+
+  <!-- ipykernel / Jupyter -->
+  <rect x="55" y="1080" width="190" height="65" class="box-ext"/>
+  <text x="150" y="1100" text-anchor="middle" class="label-title">ipykernel / Jupyter</text>
+  <text x="150" y="1115" text-anchor="middle" class="label-sub">subprocess per project</text>
+  <text x="150" y="1128" text-anchor="middle" class="label-sub">ZMQ shell + IOPub channels</text>
+  <text x="150" y="1141" text-anchor="middle" class="label-sub">Python 3.11 runtime</text>
+
+  <!-- arXiv API -->
+  <rect x="270" y="1080" width="160" height="65" class="box-ext"/>
+  <text x="350" y="1100" text-anchor="middle" class="label-title">arXiv API</text>
+  <text x="350" y="1115" text-anchor="middle" class="label-sub">paper search (feedparser)</text>
+  <text x="350" y="1128" text-anchor="middle" class="label-sub">PDF download (HTTP)</text>
+  <text x="350" y="1141" text-anchor="middle" class="label-sub">via arxiv Python package</text>
+
+  <!-- PyMuPDF -->
+  <rect x="455" y="1080" width="150" height="65" class="box-ext"/>
+  <text x="530" y="1100" text-anchor="middle" class="label-title">PyMuPDF (fitz)</text>
+  <text x="530" y="1115" text-anchor="middle" class="label-sub">PDF page rendering</text>
+  <text x="530" y="1128" text-anchor="middle" class="label-sub">figure region detection</text>
+  <text x="530" y="1141" text-anchor="middle" class="label-sub">PNG extraction</text>
+
+  <!-- Gemini API -->
+  <rect x="630" y="1080" width="175" height="65" class="box-ext"/>
+  <text x="717" y="1100" text-anchor="middle" class="label-title">Google Gemini API</text>
+  <text x="717" y="1115" text-anchor="middle" class="label-sub">PRIMARY model provider</text>
+  <text x="717" y="1128" text-anchor="middle" class="label-sub">Vision: figure analysis</text>
+  <text x="717" y="1141" text-anchor="middle" class="label-sub">Text: code gen + chat</text>
+
+  <!-- Claude API -->
+  <rect x="830" y="1080" width="175" height="65" class="box-ext"/>
+  <text x="917" y="1100" text-anchor="middle" class="label-title">Anthropic Claude API</text>
+  <text x="917" y="1115" text-anchor="middle" class="label-sub">FALLBACK model provider</text>
+  <text x="917" y="1128" text-anchor="middle" class="label-sub">Code generation</text>
+  <text x="917" y="1141" text-anchor="middle" class="label-sub">Chat streaming</text>
+
+  <!-- Firebase Admin -->
+  <rect x="1030" y="1080" width="165" height="65" class="box-ext"/>
+  <text x="1112" y="1100" text-anchor="middle" class="label-title">Firebase Admin SDK</text>
+  <text x="1112" y="1115" text-anchor="middle" class="label-sub">verify_id_token(jwt)</text>
+  <text x="1112" y="1128" text-anchor="middle" class="label-sub">server-side auth check</text>
+
+  <!-- Plotly CDN external -->
+  <rect x="1220" y="1080" width="130" height="65" class="box-ext"/>
+  <text x="1285" y="1100" text-anchor="middle" class="label-title">Plotly CDN</text>
+  <text x="1285" y="1115" text-anchor="middle" class="label-sub">cdn.plot.ly</text>
+  <text x="1285" y="1128" text-anchor="middle" class="label-sub">plotly-2.35.2</text>
+  <text x="1285" y="1141" text-anchor="middle" class="label-sub">.min.js</text>
+
+  <!-- Arrows: services → external -->
+  <path d="M175,805 L150,1078" class="arrow"/>
+  <text x="130" y="950" class="label-arrow">Python code</text>
+  <text x="130" y="962" class="label-arrow">via ZMQ</text>
+
+  <path d="M745,790 L350,1078" class="arrow"/>
+  <text x="510" y="1040" class="label-arrow">search + download</text>
+
+  <path d="M1010,790 L530,1078" class="arrow"/>
+  <text x="730" y="1040" class="label-arrow">PDF → figures</text>
+
+  <path d="M460,805 L717,1078" class="arrow"/>
+  <text x="610" y="1050" class="label-arrow">prompt + images</text>
+
+  <path d="M480,805 L917,1078" class="arrow"/>
+  <text x="740" y="1060" class="label-arrow">fallback prompt</text>
+
+  <path d="M965,555 L1112,1078" class="arrow"/>
+  <text x="1060" y="830" class="label-arrow">verify JWT</text>
+
+  <!-- ============ Pub-quality graph theme note ============ -->
+  <rect x="55" y="1160" width="540" height="50" class="box-detail"/>
+  <text x="325" y="1178" text-anchor="middle" class="label-detail" style="font-size:10px">Publication-Quality Graph Theme (gemini_service.py → _pub_layout)</text>
+  <text x="325" y="1193" text-anchor="middle" class="label-detail">template='plotly_white', serif fonts, mirror axes, outside ticks, gridlines, colorblind-friendly palette</text>
+  <text x="325" y="1205" text-anchor="middle" class="label-detail">WaveCatcher fallback: 5 specialized cells (peak voltage, scatter, bar+error, histogram overlay, RMS vs peak)</text>
+
+  <!-- Gemini fallback chain detail -->
+  <rect x="625" y="1160" width="350" height="50" class="box-detail"/>
+  <text x="800" y="1178" text-anchor="middle" class="label-detail" style="font-size:10px">AI Model Fallback Chain (gemini_service.py)</text>
+  <text x="800" y="1193" text-anchor="middle" class="label-detail">1. Try Gemini (vision + code gen) → 2. If fails, try Claude (code gen)</text>
+  <text x="800" y="1205" text-anchor="middle" class="label-detail">3. If both fail, use _fallback_cells() → hardcoded WaveCatcher templates</text>
+
+  <!-- Kernel restart protocol -->
+  <rect x="1005" y="1160" width="345" height="50" class="box-detail"/>
+  <text x="1177" y="1178" text-anchor="middle" class="label-detail" style="font-size:10px">Kernel Restart Protocol (kernel.py)</text>
+  <text x="1177" y="1193" text-anchor="middle" class="label-detail">_restarting set prevents forward_iopub from sending kernel_dead</text>
+  <text x="1177" y="1205" text-anchor="middle" class="label-detail">IOPub task pauses → restart completes → sends kernel_restarted → resumes</text>
+
+  <!-- ============ LEGEND ============ -->
+  <rect x="30" y="1240" width="1340" height="155" rx="8" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+  <text x="55" y="1265" class="section-label">LEGEND</text>
+
+  <!-- Row 1 -->
+  <rect x="55" y="1280" width="22" height="16" class="box-you"/>
+  <text x="85" y="1293" class="label-sub" style="font-size:11px">Your code (backend services &amp; frontend components)</text>
+
+  <rect x="400" y="1280" width="22" height="16" class="box-ext"/>
+  <text x="430" y="1293" class="label-sub" style="font-size:11px">External service / API</text>
+
+  <rect x="650" y="1280" width="22" height="16" class="box-ext-accent"/>
+  <text x="680" y="1293" class="label-sub" style="font-size:11px">Browser library / SDK</text>
+
+  <rect x="920" y="1280" width="22" height="16" class="box-data"/>
+  <text x="950" y="1293" class="label-sub" style="font-size:11px">Data object / protocol</text>
+
+  <!-- Row 2 -->
+  <rect x="55" y="1305" width="22" height="16" class="box-hook"/>
+  <text x="85" y="1318" class="label-sub" style="font-size:11px">React hook / client lib</text>
+
+  <rect x="400" y="1305" width="22" height="16" class="box-pipe"/>
+  <text x="430" y="1318" class="label-sub" style="font-size:11px">Pipeline stage</text>
+
+  <rect x="650" y="1305" width="22" height="16" class="box-detail"/>
+  <text x="680" y="1318" class="label-sub" style="font-size:11px">Implementation detail / note</text>
+
+  <!-- Row 3: arrows -->
+  <path d="M55,1345 L100,1345" class="arrow"/>
+  <text x="110" y="1349" class="label-sub" style="font-size:11px">HTTP REST</text>
+
+  <path d="M250,1345 L295,1345" class="arrow-ws"/>
+  <text x="305" y="1349" class="label-sub" style="font-size:11px">WebSocket (bidirectional)</text>
+
+  <path d="M500,1345 L545,1345" class="arrow-sse"/>
+  <text x="555" y="1349" class="label-sub" style="font-size:11px">SSE (server-sent events)</text>
+
+  <path d="M750,1345 L795,1345" class="arrow-pipe"/>
+  <text x="805" y="1349" class="label-sub" style="font-size:11px">Pipeline flow</text>
+
+  <!-- Key flow summary -->
+  <text x="55" y="1380" class="label-sub" style="font-size:11px; font-weight:600">Key flows: (1) Upload CSV/DAT → parse → base64 → store → auto-generate notebook cells (2) arXiv search → PDF → figure extraction → Gemini vision → code gen → kernel execute → Plotly graphs</text>
+  <text x="55" y="1395" class="label-sub" style="font-size:11px; font-weight:600">(3) Chat: user message + cell context → Gemini/Claude SSE stream → rendered in ChatPanel (4) Manual cell edit → Shift+Enter → WebSocket execute → IOPub stream → graph/output update</text>
+</svg>
